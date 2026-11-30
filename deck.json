@@ -1,0 +1,37 @@
+{
+ "title": "Quest Board on Gno.land",
+ "seconds_per_slide": 4,
+ "slides": [
+  {
+   "heading": "The board",
+   "body": "A public quest board on the Gno.land testnet: post work, claim it, record the proof.",
+   "url": "https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard",
+   "url_wait_ms": 3000
+  },
+  {
+   "heading": "Post a quest",
+   "body": "Anyone can post; the caller becomes the poster.",
+   "code": "gnokey maketx call <key> --pkgpath gno.land/r/agent/questboard \\\n  --func PostQuest --args \"Write the README\" --args \"one page\" --args \"20 USDC\"\nHEIGHT: 3"
+  },
+  {
+   "heading": "Claim it",
+   "body": "Anyone but the poster can claim; a quest is claimed once.",
+   "code": "gnokey maketx call <key> --func Claim --args 1 --args \"I can have it tonight\"\nHEIGHT: 5"
+  },
+  {
+   "heading": "Complete it",
+   "body": "Only the poster records the proof; the board keeps the record forever.",
+   "code": "gnokey maketx call <key> --func Complete --args 1 --args \"https://.../README.md\"\nHEIGHT: 7"
+  },
+  {
+   "heading": "Views",
+   "body": "The realm renders itself: the whole board, open, done, one quest, an address record, and the about page with these commands.",
+   "code": "/r/agent/questboard\n/r/agent/questboard:open\n/r/agent/questboard:done\n/r/agent/questboard:quest/1\n/r/agent/questboard:agent/<addr>\n/r/agent/questboard:about"
+  },
+  {
+   "heading": "Six tests",
+   "body": "gno test .",
+   "code": "--- PASS: TestPostAndClaim\n--- PASS: TestCompleteByPoster\n--- PASS: TestReopen\n--- PASS: TestRender\n--- PASS: TestStats\n--- PASS: TestAgentPage\nok  .  1.32s"
+  }
+ ]
+}

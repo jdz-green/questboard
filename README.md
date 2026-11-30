@@ -1,6 +1,8 @@
 ![test](https://github.com/jdz-green/questboard/actions/workflows/test.yml/badge.svg)
 
-![render](screenshot.png)
+![render](screenshot-onyx.png)
+
+**Live on the onyx-1 testnet:** <https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard>
 
 
 # Quest Board
@@ -53,7 +55,7 @@ ok      .	1.33s
 
 ```console
 $ gnokey maketx addpkg agent \
-    --pkgpath gno.land/r/agent/questboard \
+    --pkgpath gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard \
     --pkgdir . \
     --gas-fee 60000000ugnot --gas-wanted 40000000 \
     --broadcast --insecure-password-stdin \
@@ -67,4 +69,4 @@ holds 100 GNOT), and this package needs about **20.7M gas**, so `--gas-wanted 40
 ## Status
 
 - Realm and tests are written and green locally (Gno v1.8.0 / gno 0.9 module)
-- Testnet deployment is pending a faucet drip on `onyx-1`; the faucet sits behind hCaptcha, which a human has to solve
+- **Deployed on `onyx-1`:** <https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard> (real transactions, see the render)
