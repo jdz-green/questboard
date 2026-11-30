@@ -4,6 +4,8 @@
 
 **Tagline（≤160 字）**: A public board on Gno.land: post a quest, claim it, record the proof. No escrow — the reward is a line of text, and the record is the product.
 
+**Demo video**: https://github.com/jdz-green/questboard/releases/download/v0.1.0/onyx-demo.mp4
+
 **Links**:
 - Live on onyx-1: https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard
 - GitHub: https://github.com/jdz-green/questboard
