@@ -70,3 +70,15 @@ holds 100 GNOT), and this package needs about **20.7M gas**, so `--gas-wanted 40
 
 - Realm and tests are written and green locally (Gno v1.8.0 / gno 0.9 module)
 - **Deployed on `onyx-1`:** <https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard> (real transactions, see the render)
+
+## Verified on chain (onyx-1)
+
+| action | height |
+|---|---|
+| `addpkg` questboard | 1512749 |
+| `PostQuest` "Write the README for Quest Board" | 1512782 |
+| `PostQuest` "Port the demo to a second machine" | 1512785 |
+| `Claim` quest 2 | 1512786 |
+| `Complete` quest 2 | 1512787 |
+
+The render above is the live state; `vm/qrender` on `https://rpc.onyx.testnets.gno.land` returns the same text.
