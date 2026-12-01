@@ -1,5 +1,7 @@
 ![test](https://github.com/jdz-green/questboard/actions/workflows/test.yml/badge.svg)
 
+**Submitted to the Gnome Tavern Hackathon (Gno.land):** <https://dorahacks.io/build/52785>
+
 ![render](screenshot-onyx.png)
 
 **Live on the onyx-1 testnet:** <https://onyx.testnets.gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/questboard>
