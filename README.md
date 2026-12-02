@@ -53,6 +53,19 @@ $ GNOROOT=/path/to/gno gno test . -v
 ok      .	1.33s
 ```
 
+## Architecture
+
+- **State:** one slice of `Quest` values and two indexes (`byStatus`, `byPoster`), all in the realm. Nothing
+  is stored outside the chain, so a fresh gnoweb client sees exactly what the chain sees.
+- **Invariants:** a quest can only move open → claimed → done, or claimed → open via `Reopen` by its poster;
+  a quest can only be completed by the address that claimed it; titles are trimmed and capped at 120 bytes so
+  the render tree cannot be used as free storage.
+- **Why no escrow:** holding funds would add a withdrawal path, a reentrancy surface and a custody question
+  that a quest board does not need. The reward is text; the proof is a URL. If you need money to move, that
+  is what `invoiceescrow` is for.
+- **Render tree:** `""` (board), `open`, `done`, `quest/<id>`, `agent/<address>` — each path is a pure function
+  of state, which is what makes the tests able to assert on rendered text.
+
 ## Deploy
 
 ```console
