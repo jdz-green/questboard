@@ -110,7 +110,7 @@ func TestAgentPage(cur realm, t *testing.T) {
 }
 
 
-// Negative paths, written with plain Go so they do not depend on the assertion helper's realm handling.
+// Negative paths, using AbortsContains: cross-realm panics surface as aborts, which plain recover() does not catch.
 
 func TestClaimTwicePanics(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(alice))
@@ -120,18 +120,7 @@ func TestClaimTwicePanics(cur realm, t *testing.T) {
 	Claim(cross(cur), id, "first")
 
 	testing.SetRealm(testing.NewUserRealm(carol))
-	panicked := false
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				panicked = true
-			}
-		}()
-		Claim(cur, id, "second")
-	}()
-	if !panicked {
-		t.Fatal("claiming an already-claimed quest should panic")
-	}
+	uassert.AbortsContains(t, cur, ErrAlreadyClaimed.Error(), func(cur realm) { Claim(cur, id, "second") })
 }
 
 func TestCompleteByNonPosterPanics(cur realm, t *testing.T) {
@@ -142,32 +131,10 @@ func TestCompleteByNonPosterPanics(cur realm, t *testing.T) {
 	Claim(cross(cur), id, "mine")
 
 	testing.SetRealm(testing.NewUserRealm(carol))
-	panicked := false
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				panicked = true
-			}
-		}()
-		Complete(cur, id, "proof")
-	}()
-	if !panicked {
-		t.Fatal("completing someone else's quest should panic")
-	}
+	uassert.AbortsContains(t, cur, ErrNotPoster.Error(), func(cur realm) { Complete(cur, id, "proof") })
 }
 
 func TestEmptyTitlePanics(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(alice))
-	panicked := false
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				panicked = true
-			}
-		}()
-		PostQuest(cur, "   ", "d", "1 gnot")
-	}()
-	if !panicked {
-		t.Fatal("an empty title should panic")
-	}
+	uassert.AbortsContains(t, cur, ErrEmptyTitle.Error(), func(cur realm) { PostQuest(cur, "   ", "d", "1 gnot") })
 }
