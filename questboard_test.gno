@@ -108,3 +108,66 @@ func TestAgentPage(cur realm, t *testing.T) {
 	out = Render("agent/" + bob.String())
 	uassert.True(t, len(out) > 0)
 }
+
+
+// Negative paths, written with plain Go so they do not depend on the assertion helper's realm handling.
+
+func TestClaimTwicePanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(alice))
+	id := PostQuest(cross(cur), "claim twice", "d", "1 gnot")
+
+	testing.SetRealm(testing.NewUserRealm(bob))
+	Claim(cross(cur), id, "first")
+
+	testing.SetRealm(testing.NewUserRealm(carol))
+	panicked := false
+	func() {
+		defer func() {
+			if r := recover(); r != nil {
+				panicked = true
+			}
+		}()
+		Claim(cur, id, "second")
+	}()
+	if !panicked {
+		t.Fatal("claiming an already-claimed quest should panic")
+	}
+}
+
+func TestCompleteByNonPosterPanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(alice))
+	id := PostQuest(cross(cur), "not yours", "d", "1 gnot")
+
+	testing.SetRealm(testing.NewUserRealm(bob))
+	Claim(cross(cur), id, "mine")
+
+	testing.SetRealm(testing.NewUserRealm(carol))
+	panicked := false
+	func() {
+		defer func() {
+			if r := recover(); r != nil {
+				panicked = true
+			}
+		}()
+		Complete(cur, id, "proof")
+	}()
+	if !panicked {
+		t.Fatal("completing someone else's quest should panic")
+	}
+}
+
+func TestEmptyTitlePanics(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(alice))
+	panicked := false
+	func() {
+		defer func() {
+			if r := recover(); r != nil {
+				panicked = true
+			}
+		}()
+		PostQuest(cur, "   ", "d", "1 gnot")
+	}()
+	if !panicked {
+		t.Fatal("an empty title should panic")
+	}
+}
