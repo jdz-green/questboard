@@ -22,7 +22,7 @@ deadline 2026-12-18).
 | Function | Who calls it | Effect |
 |---|---|---|
 | `PostQuest(title, details, reward)` | anyone | adds a quest, returns its id |
-| `Claim(id, note)` | anyone but the poster | marks it claimed, records the claimer and their note |
+| `Claim(id, note)` | anyone, including the poster | marks it claimed, records the claimer and their note |
 | `Complete(id, proof)` | poster only | marks it done, records the proof link |
 | `Reopen(id)` | poster only | returns a claimed quest to open and clears the claim |
 | `PostedBy(addr)` / `CompletedBy(addr)` | anyone | counters used by the render page |
@@ -52,6 +52,16 @@ $ GNOROOT=/path/to/gno gno test . -v
 --- PASS: TestRender (0.00s)
 ok      .	1.33s
 ```
+
+## Behaviour worth knowing
+
+**Self-claiming is allowed.** A poster can claim their own quest. There are no funds at stake, so the only
+thing a self-claim records is "this address says it is doing the work" — blocking it would add a check that
+buys nothing, and the `agent/<addr>` page would still show the same history. If you want a board where the
+poster cannot claim, that is a one-line change and a test.
+
+**Proof is free text.** `Complete` records whatever URL the poster passes; it does not fetch or validate it.
+The board is a record, not an oracle.
 
 ## Architecture
 
